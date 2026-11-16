@@ -1,0 +1,118 @@
+#root {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+#root > div {
+  background: white;
+  padding: 32px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #30274415;
+}
+
+h1 {
+  margin: 0 0 28px;
+  text-align: center;
+  color: #6d44a6;
+  font-size: 32px;
+}
+
+label {
+  display: block;
+  margin-bottom: 18px;
+  font-weight: bold;
+}
+
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid #d9d2e5;
+  border-radius: 8px;
+  background: #fcfbfe;
+  color: #302744;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #9d7acb;
+  outline-offset: 2px;
+}
+
+button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #7046aa;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #593587;
+}
+
+button:focus-visible {
+  outline: 3px solid #9d7acb;
+  outline-offset: 3px;
+}
+
+/* Add movie button */
+#root > div > button {
+  width: 100%;
+}
+
+/* Each movie card */
+#root > div > div {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid #e4dced;
+  border-radius: 12px;
+  background: #faf7ff;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* Delete buttons inside movie cards */
+#root > div > div button {
+  background: #b63850;
+}
+
+#root > div > div button:hover {
+  background: #92283d;
+}
+
+/* Movie count */
+#root > div > p {
+  margin-bottom: 0;
+  text-align: center;
+  color: #70657f;
+}
+
+@media (max-width: 480px) {
+  #root > div {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+}
