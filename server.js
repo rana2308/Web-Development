@@ -1,84 +1,38 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const cors = require("cors");
+const postsRouter = require("./routes/postRoutes");
+
 const app = express();
+
 app.use(cors());
 app.use(express.json());
-const posts = [];
-app.get("/posts", (req, res) => {
-  res.json(posts);
-});
-let nextId = 1;
+app.use("/posts", postsRouter);
 
-app.post("/posts", (req, res) => {
-  const post = {
-  id: nextId,
-  title: req.body.title,
-  content: req.body.content,
-  comments: []
-};
-
-  nextId++;
-  posts.push(post);
-  res.status(201).json(post);
-});
-app.get("/posts/:id", (req, res) => {
-  const id = Number(req.params.id);
-  const post = posts.find(item => item.id === id);
-
-  if (!post) {
-    return res.status(404).json({ message: "Post not found" });
+app.use((error, req, res, next) => {
+  if (error.name === "ValidationError") {
+    return res.status(400).json({ message: error.message });
   }
 
-  res.json(post);
-});
-
-app.get("/posts/:id/comments", (req, res) => {
-  const id = Number(req.params.id);
-  const post = posts.find(item => item.id === id);
-
-  if (!post) {
-    return res.status(404).json({ message: "Post not found" });
+  if (error.type === "entity.parse.failed") {
+    return res.status(400).json({ message: "Invalid JSON" });
   }
 
-  res.json(post.comments);
+  console.error(error.message);
+  res.status(500).json({ message: "Server error" });
 });
 
-app.post("/posts/:id/comments", (req, res) => {
-  const id = Number(req.params.id);
-  const post = posts.find(item => item.id === id);
+async function startServer() {
+  try {
+    await mongoose.connect(process.env.MONGODB_URI, { dbName: "Twitter" });
+    console.log("Connected to MongoDB");
 
-  if (!post) {
-    return res.status(404).json({ message: "Post not found" });
+    app.listen(3000, () => {
+      console.log("Server running on http://localhost:3000");
+    });
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
   }
+}
 
-  const comment = req.body?.comment;
-  if (typeof comment !== "string" || comment.trim() === "") {
-    return res.status(400).json({ message: "Write a comment first" });
-  }
-
-  post.comments.push({ comment });
-  res.status(201).json({ comment });
-});
-app.put("/posts/:id", (req, res) => {
-  const id = Number(req.params.id);
-  const post = posts.find(item => item.id === id);
-
-  if (!post) {
-    return res.status(404).json({ message: "Post not found" });
-  }
-
-  const { title, content } = req.body || {};
-
-  if (typeof title !== "string" || typeof content !== "string") {
-    return res.status(400).json({ message: "Send a title and content" });
-  }
-
-  post.title = title;
-  post.content = content;
-  res.json(post);
-});
-
-app.listen(3000, () => {
-  console.log("Server running on http://localhost:3000");
-});
-
+startServer();
