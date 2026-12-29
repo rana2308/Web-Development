@@ -1,0 +1,20 @@
+name: Lab 10 CI
+
+on:
+  push:
+    branches: [Lab_10]
+  pull_request:
+    branches: [Lab_10]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: docker build -t mini-twitter .
